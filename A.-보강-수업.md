@@ -22,7 +22,7 @@
 - emptyDir의 신 기능을 개별 쿠버네티스에서 확인
 - alpha 기능을 활성화 시키는 방법
   - WorkerNode에서 kubelet 설정 변경 후 재시작
-    - vi /etc/sysconfig/kubelet
+    - vi /etc/sysconfig/kubelet (CentOS 기준)
       - KUBELET_EXTRA_ARGS=--feature-gates=SizeMemoryBackedVolumes=true
     - systemctl daemon-reload; systemctl restart kubelet.service
 
