@@ -23,9 +23,9 @@
 - alpha 기능을 활성화 시키는 방법
   - WorkerNode에서 kubelet 설정 변경 후 재시작
     - vi /etc/sysconfig/kubelet (CentOS 기준)
+    - vi /etc/default/kubelet (Ubuntu 기준)
       - KUBELET_EXTRA_ARGS=--feature-gates=SizeMemoryBackedVolumes=true
     - systemctl daemon-reload; systemctl restart kubelet.service
-
 
 ### A.11.006.로드밸런서의 고정(static) IP와 소스 범위(SourceRanges)
 
