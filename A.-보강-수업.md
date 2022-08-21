@@ -13,6 +13,18 @@
 
 ### A.11.005.기능 게이트(Feature Gates)
 - emptyDir를 메모리 형태로 설정
+- 쿠버네티스 관리 주체에 따른 차이점
+  - RHEL에서는 안정성이 가장 중요하기 때문에,
+    - Beta 버전도 사용하지 않고 Stable(GA, General Available)만 포함하는 형태로 배포한다.
+  - 관리형 쿠버네티스 혹은 설치형 쿠버네티스
+    - Default로는 Beta 기능을 사용할 수 없고 기능을 enable 할 수 있는 옵션을 제공한다.
+    - Alpha도 사용할 수 있기는 하나 현업에서는 사용하는 경우가 없다고 보면 된다.
+- emptyDir의 신 기능을 개별 쿠버네티스에서 확인
+- alpha 기능을 활성화 시키는 방법
+  - WorkerNode에서 kubelet 설정 변경 후 재시작
+    - vi /etc/sysconfig/kubelet
+      - KUBELET_EXTRA_ARGS=--feature-gates=SizeMemoryBackedVolumes=true
+    - systemctl daemon-reload; systemctl restart kubelet.service
 
 
 ### A.11.006.로드밸런서의 고정(static) IP와 소스 범위(SourceRanges)
