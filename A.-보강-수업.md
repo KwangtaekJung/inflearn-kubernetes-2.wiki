@@ -12,6 +12,7 @@
 
 
 ### A.11.005.기능 게이트(Feature Gates)
+- emptyDir를 메모리 형태로 설정
 
 
 ### A.11.006.로드밸런서의 고정(static) IP와 소스 범위(SourceRanges)
